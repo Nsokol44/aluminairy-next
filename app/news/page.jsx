@@ -1,6 +1,7 @@
 import { posts } from '../../lib/content';
 import { pageMetadata, SITE } from '../../lib/seo';
 import NewsGrid from '../../components/NewsGrid';
+import NewsletterSignup from '../../components/NewsletterSignup';
 import JsonLd from '../../components/JsonLd';
 
 export const metadata = pageMetadata({
@@ -42,6 +43,12 @@ export default function NewsPage() {
       <section className="blog-section">
         <div className="container">
           <NewsGrid posts={posts} />
+        </div>
+      </section>
+
+      <section style={{ background: 'var(--surface)', padding: '4rem 2rem 6rem' }}>
+        <div className="container-sm">
+          <NewsletterSignup />
         </div>
       </section>
     </>

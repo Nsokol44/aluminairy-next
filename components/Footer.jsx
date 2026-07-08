@@ -17,6 +17,8 @@ export default function Footer() {
           <ul>
             <li><Link href="/mission">Our Mission</Link></li>
             <li><Link href="/technology">Technology</Link></li>
+            <li><Link href="/solutions">Solutions</Link></li>
+            <li><Link href="/materials">Materials</Link></li>
             <li><Link href="/investors">Investors</Link></li>
             <li><Link href="/news">News</Link></li>
           </ul>

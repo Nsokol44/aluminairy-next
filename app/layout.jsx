@@ -4,6 +4,7 @@ import Footer from '../components/Footer';
 import LightningOverlay from '../components/LightningOverlay';
 import ScrollEffects from '../components/ScrollEffects';
 import JsonLd from '../components/JsonLd';
+import Analytics from '../components/Analytics';
 import { SITE } from '../lib/seo';
 
 export const metadata = {
@@ -91,6 +92,7 @@ export default function RootLayout({ children }) {
         <main id="main-content">{children}</main>
         <Footer />
         <ScrollEffects />
+        <Analytics />
       </body>
     </html>
   );

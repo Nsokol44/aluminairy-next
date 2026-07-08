@@ -13,6 +13,15 @@ export default function LightningOverlay() {
   const ref = useRef(null);
 
   useEffect(() => {
+    // Respect users who prefer reduced motion — skip the intro animation entirely.
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
     // Only run once per session — matches original sessionStorage gate
     if (sessionStorage.getItem('aluminairy_lightning_shown')) return;
     sessionStorage.setItem('aluminairy_lightning_shown', '1');

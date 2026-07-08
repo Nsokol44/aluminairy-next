@@ -9,7 +9,8 @@ export default function manifest() {
     background_color: '#050a14',
     theme_color: '#050a14',
     icons: [
-      { src: '/images/logo.png', sizes: 'any', type: 'image/png' },
+      { src: '/images/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/images/icon-512.png', sizes: '512x512', type: 'image/png' },
     ],
   };
 }

@@ -6,6 +6,8 @@ export default function sitemap() {
   const staticRoutes = [
     { url: '/', changeFrequency: 'weekly', priority: 1 },
     { url: '/technology', changeFrequency: 'monthly', priority: 0.9 },
+    { url: '/solutions', changeFrequency: 'monthly', priority: 0.9 },
+    { url: '/materials', changeFrequency: 'monthly', priority: 0.8 },
     { url: '/mission', changeFrequency: 'monthly', priority: 0.8 },
     { url: '/investors', changeFrequency: 'monthly', priority: 0.8 },
     { url: '/contact', changeFrequency: 'yearly', priority: 0.6 },

@@ -1,5 +1,6 @@
 import PageHero from '../../components/PageHero';
 import RecycleForm from '../../components/RecycleForm';
+import PerformanceChart from '../../components/PerformanceChart';
 import { technology as t } from '../../lib/content';
 import { pageMetadata } from '../../lib/seo';
 
@@ -61,6 +62,22 @@ export default function TechnologyPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* PERFORMANCE CHART */}
+      <section style={{ background: 'var(--bg)', padding: '5rem 2rem' }}>
+        <div className="container-sm">
+          <div className="section-center" style={{ marginBottom: '2.5rem' }}>
+            <span className="section-label">Proven Performance</span>
+            <h2 className="section-title">A Record for Power Density</h2>
+            <p className="section-desc" style={{ margin: '0 auto' }}>
+              Peer-reviewed research took a baseline cell from 64 mW/cm² to a record{' '}
+              <strong style={{ color: 'var(--white)' }}>710 mW/cm²</strong> peak power density — the
+              highest reported for aluminum-air on an anode-area basis.
+            </p>
+          </div>
+          <PerformanceChart />
         </div>
       </section>
 

@@ -72,7 +72,7 @@ ul { list-style:none; }
   justify-content:space-between; height:72px; }
 .site-logo { display:flex; align-items:center; justify-content:flex-start; gap:10px; text-decoration:none; }
 .site-logo img { height:24px; width:auto; max-width:180px; }
-.logo-text { font-family:var(--font-display); font-size:1.3rem; letter-spacing:.05em;
+.logo-text { font-family:var(--font-display); font-size:1.3rem; letter-spacing:.05em; line-height:1;
   background:linear-gradient(135deg,#fff 0%,var(--blue-glow) 100%);
   -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
 .main-nav { display:flex; align-items:center; gap:2rem; }
@@ -384,14 +384,17 @@ section { padding:6rem 2rem; }
   #site-header { padding:0 1.25rem; background:rgba(5,10,20,.85);
     backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
     border-bottom:1px solid var(--border); }
-  .header-inner { height:64px; }
+  .header-inner { height:60px; }
 
-  /* Ensure the logo text is always visible (gradient-clip can wash out
-     over bright background patches; keep a solid fallback fill). */
-  .site-logo .logo-text { font-size:1.5rem; color:var(--white);
-    -webkit-text-fill-color:var(--white); background:none; }
+  /* Ensure the logo text is always visible and never clipped. The display
+     font renders tall, so a controlled font-size + line-height keeps it
+     fully inside the header bar. Solid fill avoids gradient wash-out. */
+  .site-logo { min-width:0; overflow:visible; }
+  .site-logo .logo-text { font-size:1.35rem; line-height:1; color:var(--white);
+    -webkit-text-fill-color:var(--white); background:none; letter-spacing:.03em;
+    white-space:nowrap; display:inline-block; }
 
-  .main-nav { position:fixed; top:64px; left:0; right:0; background:rgba(5,10,20,.97);
+  .main-nav { position:fixed; top:60px; left:0; right:0; background:rgba(5,10,20,.97);
     backdrop-filter:blur(20px); flex-direction:column; gap:0; padding:1rem 0;
     transform:translateY(-110%); transition:transform var(--trans);
     border-bottom:1px solid var(--border); }
@@ -483,3 +486,42 @@ a.custom-logo-link img { height:24px !important; width:auto !important; }
   .article-body .article-p:first-child { font-size:1.1rem; }
   .article-h2 { font-size:1.4rem; }
 }
+
+/* =========================================
+   REDUCED MOTION
+   Respect users who prefer minimal animation.
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ticker-track { animation: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  #lightning-overlay { display: none !important; }
+}
+
+/* =========================================
+   NEWSLETTER SIGNUP
+   ========================================= */
+.newsletter { background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(56,189,248,.06));
+  border:1px solid var(--border); border-radius:var(--radius-lg,20px); padding:2.5rem; }
+.newsletter-inner { max-width:720px; margin:0 auto; text-align:center; }
+.newsletter-copy { margin-bottom:1.75rem; }
+.newsletter-form { display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; }
+.newsletter-input { flex:1 1 280px; max-width:360px; background:var(--bg);
+  border:1px solid rgba(59,130,246,.25); border-radius:var(--radius); padding:.85rem 1rem;
+  color:var(--white); font-size:1rem; font-family:var(--font-body,inherit); }
+.newsletter-input:focus { outline:none; border-color:var(--blue); box-shadow:var(--glow-blue); }
+.newsletter-msg { margin-top:1rem; font-size:.9rem; }
+.newsletter-msg.success { color:#4ade80; }
+.newsletter-msg.error { color:#f87171; }
+@media(max-width:600px){ .newsletter { padding:1.75rem 1.25rem; } .newsletter-form .btn { width:100%; } }
+
+/* PERFORMANCE CHART */
+.perf-chart { margin:0; padding:2rem; background:var(--surface2);
+  border:1px solid var(--border); border-radius:var(--radius-lg,20px); }
+.perf-caption { margin-top:1rem; font-size:.8rem; color:var(--gray); line-height:1.5;
+  text-align:center; }

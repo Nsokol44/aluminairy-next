@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { sendEmail } from '../../../lib/email';
 
 export async function POST(request) {
   try {
@@ -17,17 +18,12 @@ export async function POST(request) {
       return NextResponse.json({ ok: false, error: 'Missing required fields' }, { status: 400 });
     }
 
-    const payload = {
-      name,
-      email,
-      subject: (form.get('subject') || 'General Inquiry').toString(),
-      message,
-      receivedAt: new Date().toISOString(),
-    };
+    const subject = (form.get('subject') || 'General Inquiry').toString();
 
-    // TODO: wire up email delivery (e.g. Resend, SendGrid, Nodemailer) or a database.
-    // Configure CONTACT_TO / SMTP credentials in environment variables.
-    console.log('[contact] submission', payload);
+    await sendEmail({
+      subject: `[Contact] ${subject} — ${name}`,
+      text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\n${message}\n\nReceived: ${new Date().toISOString()}`,
+    });
 
     return NextResponse.json({ ok: true });
   } catch (err) {

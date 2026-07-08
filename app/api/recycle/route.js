@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { sendEmail } from '../../../lib/email';
 
 export async function POST(request) {
   try {
@@ -16,25 +17,25 @@ export async function POST(request) {
     }
 
     const file = form.get('upload_document');
-    const payload = {
-      name,
-      email,
+    const fields = {
       streetAddress: (form.get('street_address') || '').toString(),
       city: (form.get('city') || '').toString(),
       stateProvince: (form.get('state_province') || '').toString(),
       zipCode: (form.get('zip_code') || '').toString(),
       country: (form.get('country') || '').toString(),
-      aluminumForm: form.getAll('aluminum_form').map((v) => v.toString()),
+      aluminumForm: form.getAll('aluminum_form').map((v) => v.toString()).join(', '),
       quantity: (form.get('quantity') || '').toString(),
-      upload:
-        file && typeof file === 'object' && 'name' in file && file.name
-          ? { filename: file.name, size: file.size }
-          : null,
-      receivedAt: new Date().toISOString(),
+      upload: file && typeof file === 'object' && file.name ? `${file.name} (${file.size} bytes)` : 'none',
     };
 
-    // TODO: persist submission and/or notify the team via email.
-    console.log('[recycle] submission', payload);
+    await sendEmail({
+      subject: `[Recycle] Aluminum recycling request — ${name}`,
+      text:
+        `Name: ${name}\nEmail: ${email}\n` +
+        `Address: ${fields.streetAddress}, ${fields.city}, ${fields.stateProvince} ${fields.zipCode} ${fields.country}\n` +
+        `Material: ${fields.aluminumForm}\nQuantity: ${fields.quantity}\nUpload: ${fields.upload}\n\n` +
+        `Received: ${new Date().toISOString()}`,
+    });
 
     return NextResponse.json({ ok: true });
   } catch (err) {

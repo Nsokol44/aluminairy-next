@@ -1,0 +1,36 @@
+---
+title: "Your Article Headline Goes Here"
+slug: "your-article-url-slug"
+date: "2026-01-01"
+image: "/images/BatteryBanner.jpg"
+category: "Technology"
+author: "AluminAiry"
+readTime: "5 min read"
+excerpt: "One or two sentences that summarize the article. This shows on the news card and in search/social previews. Keep it under ~160 characters for SEO."
+keywords:
+  - "primary keyword"
+  - "secondary keyword"
+  - "another search term"
+references:
+  - "Optional. Any sources you cite, one per line."
+---
+
+Write your opening paragraph here. The first paragraph is automatically styled larger, as a lead-in.
+
+## This Becomes a Section Heading
+
+Regular paragraphs are just plain text separated by a blank line. Write naturally.
+
+### This Is a Sub-Heading
+
+Use these to break a section into smaller parts.
+
+- This is a bulleted list item
+- Add as many as you like
+- Each line starts with a dash and a space
+
+> This is a pull-quote. Use it to highlight a key sentence.
+
+:::callout
+This is a callout box — good for a note, a disclaimer, or a call to action at the end.
+:::
