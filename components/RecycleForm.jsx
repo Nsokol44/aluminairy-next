@@ -2,37 +2,60 @@
 
 import { useState } from 'react';
 
-export default function RecycleForm() {
-  const [status, setStatus] = useState(null); // 'success' | 'error' | null
-  const [submitting, setSubmitting] = useState(false);
+const CONTACT_EMAIL = 'bwashington@aluminairy.com';
 
-  async function handleSubmit(e) {
+export default function RecycleForm() {
+  const [sent, setSent] = useState(false);
+
+  function handleSubmit(e) {
     e.preventDefault();
-    setSubmitting(true);
-    setStatus(null);
     const form = e.currentTarget;
-    const data = new FormData(form);
-    try {
-      const res = await fetch('/api/recycle', { method: 'POST', body: data });
-      if (!res.ok) throw new Error('bad');
-      setStatus('success');
-      form.reset();
-    } catch {
-      setStatus('error');
-    } finally {
-      setSubmitting(false);
-    }
+
+    // Honeypot — silently ignore bots.
+    if (form.website && form.website.value) return;
+
+    const get = (n) => (form[n] ? form[n].value.trim() : '');
+    // Checkboxes share the name "aluminum_form" — collect all checked values.
+    const materials = Array.from(
+      form.querySelectorAll('input[name="aluminum_form"]:checked')
+    )
+      .map((el) => el.value)
+      .join(', ');
+
+    const hasUpload = form.upload_document && form.upload_document.files.length > 0;
+
+    const mailSubject = `[Recycle] Aluminum recycling request — ${get('name')}`;
+    const body =
+      `Name: ${get('name')}\n` +
+      `Email: ${get('email')}\n` +
+      `Address: ${get('street_address')}, ${get('city')}, ${get('state_province')} ${get(
+        'zip_code'
+      )} ${get('country')}\n` +
+      `Material type: ${materials || '(not specified)'}\n` +
+      `Quantity (lbs): ${get('quantity')}\n` +
+      (hasUpload
+        ? `\nNote: please remember to attach your photo to this email before sending.\n`
+        : '');
+
+    const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      mailSubject
+    )}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = href;
+    setSent(true);
   }
 
   return (
     <>
-      {status === 'success' && (
+      {sent && (
         <div className="alert alert-success">
-          Thank you! We&apos;ll be in touch shortly about your aluminum recycling.
+          Your email app should have opened with your request ready to send. If you selected a photo,
+          please attach it in that email. If nothing opened, email us at{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--blue-lt)' }}>
+            {CONTACT_EMAIL}
+          </a>
+          .
         </div>
-      )}
-      {status === 'error' && (
-        <div className="alert alert-error">Something went wrong. Please try again.</div>
       )}
 
       <form onSubmit={handleSubmit} encType="multipart/form-data">
@@ -121,8 +144,8 @@ export default function RecycleForm() {
           </p>
         </div>
         <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
-          <button type="submit" className="btn btn-primary" disabled={submitting}>
-            {submitting ? 'Submitting…' : 'Submit Recycling Request \u2192'}
+          <button type="submit" className="btn btn-primary">
+            Submit Recycling Request &rarr;
           </button>
         </div>
       </form>

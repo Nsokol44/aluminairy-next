@@ -68,7 +68,7 @@ const orgJsonLd = {
   logo: `${SITE.url}/images/logo.png`,
   description:
     "AluminAiry's non-flammable, fully-recyclable, zero-emission aluminum-air generator turns post-consumer aluminum into sustainable, uninterrupted clean energy.",
-  email: 'hello@aluminairy.com',
+  email: 'bwashington@aluminairy.com',
 };
 
 const siteJsonLd = {

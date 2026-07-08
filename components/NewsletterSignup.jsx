@@ -2,26 +2,29 @@
 
 import { useState } from 'react';
 
-export default function NewsletterSignup() {
-  const [status, setStatus] = useState(null);
-  const [submitting, setSubmitting] = useState(false);
+const CONTACT_EMAIL = 'bwashington@aluminairy.com';
 
-  async function handleSubmit(e) {
+export default function NewsletterSignup() {
+  const [sent, setSent] = useState(false);
+
+  function handleSubmit(e) {
     e.preventDefault();
-    setSubmitting(true);
-    setStatus(null);
     const form = e.currentTarget;
-    const data = new FormData(form);
-    try {
-      const res = await fetch('/api/newsletter', { method: 'POST', body: data });
-      if (!res.ok) throw new Error('bad');
-      setStatus('success');
-      form.reset();
-    } catch {
-      setStatus('error');
-    } finally {
-      setSubmitting(false);
-    }
+
+    // Honeypot
+    if (form.website && form.website.value) return;
+
+    const email = form.email.value.trim();
+    if (!email) return;
+
+    const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      'Newsletter signup'
+    )}&body=${encodeURIComponent(
+      `Please add me to the AluminAiry newsletter.\n\nEmail: ${email}\n`
+    )}`;
+
+    window.location.href = href;
+    setSent(true);
   }
 
   return (
@@ -50,16 +53,16 @@ export default function NewsletterSignup() {
             aria-label="Email address"
             className="newsletter-input"
           />
-          <button type="submit" className="btn btn-primary" disabled={submitting}>
-            {submitting ? 'Subscribing…' : 'Subscribe'}
+          <button type="submit" className="btn btn-primary">
+            Subscribe
           </button>
         </form>
 
-        {status === 'success' && (
-          <p className="newsletter-msg success">You&apos;re subscribed. Thanks for joining us.</p>
-        )}
-        {status === 'error' && (
-          <p className="newsletter-msg error">Something went wrong. Please try again.</p>
+        {sent && (
+          <p className="newsletter-msg success">
+            Your email app should have opened — just hit send to confirm. If it didn&apos;t, email us
+            at {CONTACT_EMAIL}.
+          </p>
         )}
       </div>
     </div>

@@ -2,37 +2,50 @@
 
 import { useState } from 'react';
 
-export default function ContactForm() {
-  const [status, setStatus] = useState(null);
-  const [submitting, setSubmitting] = useState(false);
+const CONTACT_EMAIL = 'bwashington@aluminairy.com';
 
-  async function handleSubmit(e) {
+export default function ContactForm() {
+  const [sent, setSent] = useState(false);
+
+  function handleSubmit(e) {
     e.preventDefault();
-    setSubmitting(true);
-    setStatus(null);
     const form = e.currentTarget;
-    const data = new FormData(form);
-    try {
-      const res = await fetch('/api/contact', { method: 'POST', body: data });
-      if (!res.ok) throw new Error('bad');
-      setStatus('success');
-      form.reset();
-    } catch {
-      setStatus('error');
-    } finally {
-      setSubmitting(false);
-    }
+
+    // Honeypot — silently ignore bots.
+    if (form.website && form.website.value) return;
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const subject = form.subject.value;
+    const message = form.message.value.trim();
+
+    const mailSubject = `[Contact] ${subject} — ${name}`;
+    const body =
+      `Name: ${name}\n` +
+      `Email: ${email}\n` +
+      `Subject: ${subject}\n\n` +
+      `${message}\n`;
+
+    const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      mailSubject
+    )}&body=${encodeURIComponent(body)}`;
+
+    // Open the user's email client with everything pre-filled.
+    window.location.href = href;
+    setSent(true);
   }
 
   return (
     <>
-      {status === 'success' && (
+      {sent && (
         <div className="alert alert-success">
-          Message sent! We&apos;ll be in touch within 1–2 business days.
+          Your email app should have opened with your message ready to send. If it didn&apos;t, email
+          us directly at{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--blue-lt)' }}>
+            {CONTACT_EMAIL}
+          </a>
+          .
         </div>
-      )}
-      {status === 'error' && (
-        <div className="alert alert-error">Something went wrong. Please try again.</div>
       )}
 
       <form onSubmit={handleSubmit}>
@@ -63,8 +76,8 @@ export default function ContactForm() {
           <textarea id="c-msg" name="message" placeholder="Tell us how we can help..." required />
         </div>
         <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
-          <button type="submit" className="btn btn-primary" disabled={submitting}>
-            {submitting ? 'Sending…' : 'Send Message \u2192'}
+          <button type="submit" className="btn btn-primary">
+            Send Message &rarr;
           </button>
         </div>
       </form>

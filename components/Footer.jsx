@@ -38,7 +38,7 @@ export default function Footer() {
           <ul>
             <li><Link href="/contact">Contact Us</Link></li>
             <li><Link href="/investors">Invest</Link></li>
-            <li><a href="mailto:hello@aluminairy.com">hello@aluminairy.com</a></li>
+            <li><a href="mailto:bwashington@aluminairy.com">bwashington@aluminairy.com</a></li>
           </ul>
         </div>
       </div>
